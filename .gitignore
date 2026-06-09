@@ -1,0 +1,25 @@
+# Environment & IDE
+.vscode/
+.idea/
+*.sublime-*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+error_log
+php_errors.log
+
+# OS files
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.bak
+*.orig
+
+# Sensitive files (uncomment if you have local overrides)
+# includes/db.php

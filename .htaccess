@@ -1,0 +1,43 @@
+# Security and URL handling for Click Reward System
+
+# Prevent access to includes directory
+<Files "includes/*">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Prevent access to .htaccess file
+<Files ".htaccess">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Prevent access to database file
+<Files "database.sql">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Enable URL rewriting
+RewriteEngine On
+
+# Redirect to public directory if accessing root
+RewriteCond %{REQUEST_URI} ^/$
+RewriteRule ^(.*)$ /public/ [R=301,L]
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Disable directory browsing
+Options -Indexes
+
+# Prevent access to sensitive files
+<FilesMatch "\.(sql|log|txt|md)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch> 
